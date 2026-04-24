@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de VIH - Diagrama Clínico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #2d3748;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #667eea;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        
+        .team {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .team-title {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            color: #2d3748;
+            font-weight: 500;
+        }
+        
+        .team-member {
+            padding: 8px 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-top: 20px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #718096;
+            font-size: 0.9em;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🩺 Diagnóstico de VIH</h1>
+            <p>Cuestionario de síntomas y Factores de riesgo</p>
+        </div>
+        
+        <div class="team">
+            <div class="team-title">👥 Equipo de Trabajo</div>
+            <div class="team-members">
+                <div class="team-member">Miguel Salvador Caudillo Álvarez</div>
+                <div class="team-member">Karla Patricia Tellez Sosa</div>
+                <div class="team-member">Yessica Montserrat Solis Tovar</div>
+                <div class="team-member">Angel Navi Contreras Cavazos</div>
+            </div>
+        </div>
+        
+        <svg viewBox="0 0 1000 1400" xmlns="http://www.w3.org/2000/svg">
+            <!-- Definir estilos y marcadores -->
+            <defs>
+                <style>
+                    .box { fill: #e6f2ff; stroke: #667eea; stroke-width: 2; }
+                    .box-positive { fill: #fef5e7; stroke: #f39c12; stroke-width: 2; }
+                    .box-negative { fill: #fadbd8; stroke: #e74c3c; stroke-width: 2; }
+                    .box-action { fill: #d5f4e6; stroke: #27ae60; stroke-width: 2; }
+                    .text-main { font-size: 16px; font-weight: bold; fill: #2d3748; text-anchor: middle; }
+                    .text-sub { font-size: 14px; fill: #2d3748; text-anchor: middle; }
+                    .text-small { font-size: 12px; fill: #2d3748; }
+                    .arrow-line { stroke: #667eea; stroke-width: 2.5; fill: none; marker-end: url(#arrowblue); }
+                    .arrow-positive { stroke: #f39c12; stroke-width: 2.5; fill: none; marker-end: url(#arroworange); }
+                    .arrow-negative { stroke: #e74c3c; stroke-width: 2.5; fill: none; marker-end: url(#arrowred); }
+                </style>
+                <marker id="arrowblue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#667eea" />
+                </marker>
+                <marker id="arroworange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#f39c12" />
+                </marker>
+                <marker id="arrowred" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#e74c3c" />
+                </marker>
+            </defs>
+            
+            <!-- INICIO -->
+            <rect x="350" y="20" width="300" height="70" rx="10" class="box"/>
+            <text x="500" y="55" class="text-main">Cuestionario de síntomas</text>
+            <text x="500" y="75" class="text-sub">y Factores de riesgo</text>
+            
+            <!-- Flecha hacia Pruebas Rápidas -->
+            <path d="M 500 90 L 500 130" class="arrow-line"/>
+            
+            <!-- Pruebas Rápidas de VIH -->
+            <rect x="350" y="130" width="300" height="70" rx="10" class="box"/>
+            <text x="500" y="165" class="text-main">Pruebas rápidas de VIH</text>
+            
+            <!-- Flecha bifurcada -->
+            <path d="M 350 175 L 220 175 L 220 250" class="arrow-positive"/>
+            <path d="M 650 175 L 780 175 L 780 250" class="arrow-negative"/>
+            
+            <!-- RAMA POSITIVA (izquierda) -->
+            <!-- Positivo -->
+            <rect x="100" y="250" width="240" height="70" rx="10" class="box-positive"/>
+            <text x="220" y="290" class="text-main">Positivo</text>
+            
+            <!-- Flecha -->
+            <path d="M 220 320 L 220 360" class="arrow-positive"/>
+            
+            <!-- Repetir 2 pruebas rápidas -->
+            <rect x="80" y="360" width="280" height="80" rx="10" class="box-positive"/>
+            <text x="220" y="390" class="text-main">Repetir 2 pruebas</text>
+            <text x="220" y="415" class="text-sub">rápidas</text>
+            
+            <!-- Flecha -->
+            <path d="M 220 440 L 220 480" class="arrow-positive"/>
+            
+            <!-- Positivo resultado -->
+            <rect x="100" y="480" width="240" height="70" rx="10" class="box-positive"/>
+            <text x="220" y="520" class="text-main">Positivo</text>
+            
+            <!-- Flecha curva a Negativo (confirmación) -->
+            <path d="M 340 515 Q 500 480 660 515" class="arrow-positive" stroke-dasharray="5,5"/>
+            <text x="500" y="470" class="text-small">Confirmación</text>
+            
+            <!-- Flecha hacia ELISA -->
+            <path d="M 220 550 L 220 600" class="arrow-positive"/>
+            
+            <!-- Confirmación escualo para ELISA -->
+            <rect x="60" y="600" width="320" height="100" rx="10" class="box-positive"/>
+            <text x="220" y="630" class="text-main">Confirmación</text>
+            <text x="220" y="655" class="text-sub">escualo para</text>
+            <text x="220" y="680" class="text-sub">verificar ELISA</text>
+            <text x="220" y="700" class="text-sub">s/a generación.</text>
+            
+            <!-- Flecha -->
+            <path d="M 220 700 L 220 750" class="arrow-positive"/>
+            
+            <!-- Informa resultado -->
+            <rect x="40" y="750" width="360" height="90" rx="10" class="box-positive"/>
+            <text x="220" y="780" class="text-main">Informa sabela</text>
+            <text x="220" y="805" class="text-sub">privacidad de los resultados</text>
+            <text x="220" y="830" class="text-sub">y su identidad</text>
+            
+            <!-- Flecha -->
+            <path d="M 220 840 L 220 880" class="arrow-positive"/>
+            
+            <!-- Resultado Positivo -->
+            <rect x="80" y="880" width="280" height="70" rx="10" class="box-positive"/>
+            <text x="220" y="920" class="text-main">Positiva</text>
+            
+            <!-- Flecha curva hacia acciones finales -->
+            <path d="M 360 915 Q 480 950 580 1000" class="arrow-positive" stroke-dasharray="5,5"/>
+            
+            <!-- RAMA NEGATIVA (derecha) -->
+            <!-- Negativo -->
+            <rect x="660" y="250" width="240" height="70" rx="10" class="box-negative"/>
+            <text x="780" y="290" class="text-main">Negativo</text>
+            
+            <!-- Flecha -->
+            <path d="M 780 320 L 780 360" class="arrow-negative"/>
+            
+            <!-- Considerar período de ventana -->
+            <rect x="650" y="360" width="260" height="90" rx="10" class="box-negative"/>
+            <text x="780" y="390" class="text-main">Considerar período</text>
+            <text x="780" y="415" class="text-sub">de ventana</text>
+            <text x="780" y="440" class="text-sub">Repetir en 6 semanas</text>
+            
+            <!-- Flecha -->
+            <path d="M 780 450 L 780 490" class="arrow-negative"/>
+            
+            <!-- 2 pruebas rápidas -->
+            <rect x="660" y="490" width="240" height="80" rx="10" class="box-negative"/>
+            <text x="780" y="520" class="text-main">2 pruebas</text>
+            <text x="780" y="545" class="text-sub">rápidas</text>
+            
+            <!-- Flecha -->
+            <path d="M 780 570 L 780 610" class="arrow-negative"/>
+            
+            <!-- Negativo final -->
+            <rect x="660" y="610" width="240" height="70" rx="10" class="box-negative"/>
+            <text x="780" y="650" class="text-main">Negativo</text>
+            
+            <!-- Flecha -->
+            <path d="M 780 680 L 780 720" class="arrow-negative"/>
+            
+            <!-- Acciones recomendadas -->
+            <rect x="630" y="720" width="300" height="140" rx="10" class="box-action"/>
+            <text x="780" y="750" class="text-main">Acciones Recomendadas</text>
+            <text x="650" y="775" class="text-small">• Dar diagnóstico negativo</text>
+            <text x="650" y="800" class="text-small">• Consejo médico</text>
+            <text x="650" y="825" class="text-small">• Medidas preventivas</text>
+            <text x="650" y="850" class="text-small">• Reasudar cita para</text>
+            <text x="650" y="870" class="text-small">  ciertos si se verifica las pruebas</text>
+            
+            <!-- Flecha curva hacia resultado final -->
+            <path d="M 650 860 Q 500 920 420 1000" class="arrow-negative" stroke-dasharray="5,5"/>
+            
+            <!-- ACCIONES FINALES (abajo) -->
+            <!-- Línea divisora -->
+            <line x1="100" y1="1020" x2="900" y2="1020" stroke="#e2e8f0" stroke-width="2"/>
+            
+            <!-- Medidas de prevención (rama positiva) -->
+            <rect x="80" y="1050" width="280" height="100" rx="10" class="box-action"/>
+            <text x="220" y="1080" class="text-main">Caso Positivo</text>
+            <text x="100" y="1110" class="text-small">• Medidas de prevención</text>
+            <text x="100" y="1135" class="text-small">• Reasudar citas de</text>
+            <text x="100" y="1160" class="text-small">  seguimiento</text>
+            
+            <!-- Acciones después de ECLIPSE -->
+            <rect x="400" y="1050" width="300" height="100" rx="10" class="box-action"/>
+            <text x="550" y="1090" class="text-main">8-10 días período de</text>
+            <text x="550" y="1115" class="text-sub">ECLIPSE</text>
+            <text x="450" y="1145" class="text-small">• Dar diagnóstico empático</text>
+            
+            <!-- Apoyo integral (rama negativa) -->
+            <rect x="740" y="1050" width="200" height="100" rx="10" class="box-action"/>
+            <text x="840" y="1090" class="text-main">Caso Negativo</text>
+            <text x="760" y="1120" class="text-small">• Tratamiento</text>
+            <text x="760" y="1145" class="text-small">• Apoyo integral</text>
+        </svg>
+        
+        <div class="footer">
+            <p>Diagrama de flujo para el diagnóstico y manejo de VIH | Generado en 2026</p>
+        </div>
+    </div>
+</body>
+</html>
